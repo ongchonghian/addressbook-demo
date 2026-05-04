@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TradeTrust Address Resolver — Demo</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --ink: #e5e7eb;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --ok: #22c55e;
+        --warn: #f59e0b;
+        --err: #ef4444;
+        --border: #1f2937;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 24px; font: 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+        background: var(--bg); color: var(--ink);
+      }
+      h1 { margin: 0 0 4px; font-size: 20px; }
+      p.sub { color: var(--muted); margin: 0 0 24px; }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+        padding: 16px;
+      }
+      .card h2 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
+      label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+      input, button {
+        width: 100%; padding: 8px 10px; border-radius: 6px;
+        border: 1px solid var(--border); background: #0b1220; color: var(--ink);
+        font: inherit;
+      }
+      button {
+        cursor: pointer; background: var(--accent); color: #001018; border: 0; font-weight: 600;
+      }
+      button.secondary { background: #1f2937; color: var(--ink); }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      pre {
+        margin: 8px 0 0; padding: 10px; background: #0b1220; border: 1px solid var(--border);
+        border-radius: 6px; overflow: auto; font-size: 12px;
+      }
+      .pill {
+        display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px;
+        border: 1px solid var(--border); color: var(--muted);
+      }
+      .pill.local { color: var(--warn); border-color: #3f2e14; }
+      .pill.remote { color: var(--ok); border-color: #13301f; }
+      .pill.err { color: var(--err); border-color: #3a1a1a; }
+      .result { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .result .name { font-size: 16px; font-weight: 600; }
+      .result .source { color: var(--muted); font-size: 12px; }
+      ul.list { list-style: none; padding: 0; margin: 8px 0 0; }
+      ul.list li { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+      ul.list li:last-child { border-bottom: 0; }
+      code { background: #0b1220; padding: 1px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>TradeTrust Address Resolver — Demo</h1>
+    <p class="sub">
+      Resolves an Ethereum address using (1) a local CSV address book, with
+      fallback to (2) a third‑party resolver API.
+    </p>
+
+    <div class="grid">
+      <!-- Local Address Book -->
+      <section class="card">
+        <h2>1. Local Address Book (CSV)</h2>
+        <label for="csvFile">Import CSV (columns: <code>identifier,name</code>)</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv" />
+        <p class="sub" id="csvStatus" style="margin-top:8px">No address book loaded.</p>
+        <ul class="list" id="bookList"></ul>
+      </section>
+
+      <!-- Third-Party Resolver -->
+      <section class="card">
+        <h2>2. Third‑party Resolver Endpoint</h2>
+        <label>Name (a.k.a. "Resolved by")</label>
+        <input id="resolverName" value="Demo Resolver" />
+        <label>Endpoint (base URL)</label>
+        <input id="resolverEndpoint" value="http://localhost:4010" />
+        <div class="row">
+          <div>
+            <label>API Header</label>
+            <input id="apiHeader" value="x-api-key" />
+          </div>
+          <div>
+            <label>API Key</label>
+            <input id="apiKey" value="DEMO" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Resolve -->
+      <section class="card" style="grid-column: 1 / -1">
+        <h2>3. Resolve an Ethereum Address</h2>
+        <div class="row">
+          <input id="lookupAddress" placeholder="0x..." value="0x0103e04ecaa67c4e5a8c6dc1ddda35340e2c6bc8" />
+          <button id="resolveBtn">Resolve</button>
+        </div>
+        <div id="resolveResult" class="result" style="margin-top:12px"></div>
+        <pre id="resolveRaw" hidden></pre>
+      </section>
+
+      <!-- Search -->
+      <section class="card" style="grid-column: 1 / -1">
+        <h2>4. Search (third‑party only)</h2>
+        <div class="row">
+          <input id="searchQuery" placeholder="name or address fragment (min 3 chars)" value="abc" />
+          <button id="searchBtn" class="secondary">Search</button>
+        </div>
+        <ul class="list" id="searchResults"></ul>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

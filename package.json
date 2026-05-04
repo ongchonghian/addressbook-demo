@@ -1,0 +1,15 @@
+{
+  "name": "tradetrust-address-resolver-demo",
+  "version": "1.0.0",
+  "description": "Reference implementation of the TradeTrust Address Resolver (local address book + 3rd-party identifier resolver API).",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "serve:client": "node server/static.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
